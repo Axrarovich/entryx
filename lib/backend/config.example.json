@@ -1,0 +1,6 @@
+{
+  "appName": "EntryX",
+  "host": "192.168.28.186",
+  "port": 3000,
+  "apiBasePath": "/api"
+}

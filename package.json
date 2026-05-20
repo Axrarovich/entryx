@@ -1,0 +1,12 @@
+{
+  "name": "entryx",
+  "version": "1.0.0",
+  "description": "EntryX employee attendance web, mobile, and backend workspace.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js",
+    "start": "node index.js",
+    "test": "node scripts/check-js.js"
+  },
+  "private": true
+}
