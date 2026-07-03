@@ -8,5 +8,13 @@
     "start": "node index.js",
     "test": "node scripts/check-js.js"
   },
-  "private": true
+  "private": true,
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "@tensorflow/tfjs-backend-wasm": "^4.22.0",
+    "@vladmandic/face-api": "^1.7.15",
+    "jpeg-js": "^0.4.4",
+    "mysql2": "^3.22.5",
+    "pngjs": "^7.0.0"
+  }
 }

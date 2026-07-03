@@ -1,0 +1,30 @@
+name: mobile
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations: # Shu qatorni qo'shdik
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2          # Backend API bilan ishlash
+  geolocator: ^13.0.2   # GPS lokatsiya, radius va fon (foreground service) kuzatuvi
+  camera: ^0.11.0+2     # FaceID: old kamera bilan yuz tekshiruvi
+  google_mlkit_face_detection: ^0.13.1  # Yuz topish + ko'z yumib-ochish (liveness)
+  image: ^4.3.0         # FaceID rasmini to'g'rilash (EXIF) va kichraytirish
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo-light.jpg

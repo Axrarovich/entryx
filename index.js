@@ -1,6 +1,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { handleApi } = require("./lib/backend/api");
 
 const root = path.join(__dirname, "lib", "web");
 const port = Number(process.env.PORT || 3000);
@@ -24,6 +25,18 @@ function resolveRequestPath(requestUrl) {
 }
 
 const server = http.createServer((req, res) => {
+  const url = new URL(req.url || "/", `http://localhost:${port}`);
+
+  // /api/* bildirishnomalarini backend router'ga uzatamiz
+  if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
+    const apiPath = url.pathname.slice(4) || "/"; // "/api" dan keyingi qism
+    handleApi(req, res, apiPath).catch((error) => {
+      res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ error: error.message || "Server error" }));
+    });
+    return;
+  }
+
   const requestedPath = resolveRequestPath(req.url || "/");
   const filePath = fs.existsSync(requestedPath) && fs.statSync(requestedPath).isFile()
     ? requestedPath
@@ -46,5 +59,5 @@ const server = http.createServer((req, res) => {
 
 server.listen(port, "0.0.0.0", () => {
   console.log(`EntryX web is running at http://localhost:${port}`);
-  console.log("LAN API target is http://192.168.28.186:3000/api");
+  console.log("LAN API target is http://172.20.10.2:3000/api");
 });

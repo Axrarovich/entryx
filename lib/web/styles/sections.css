@@ -275,6 +275,22 @@
   box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
+/* Radius tashqarisiga chiqib ketgan xodim — qizil belgilanadi */
+.map-marker-leaflet.outside img {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(225, 25, 40, 0.35), 0 4px 10px rgba(0,0,0,0.25);
+  animation: markerPulse 1.6s ease-in-out infinite;
+}
+.map-marker-leaflet.outside span {
+  background: var(--red);
+  color: #ffffff;
+}
+
+@keyframes markerPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(225, 25, 40, 0.35), 0 4px 10px rgba(0,0,0,0.25); }
+  50% { box-shadow: 0 0 0 7px rgba(225, 25, 40, 0.12), 0 4px 10px rgba(0,0,0,0.25); }
+}
+
 .map-marker-leaflet span {
   margin-top: 4px;
   padding: 2px 8px;
@@ -610,4 +626,200 @@
   .stat-card strong {
     font-size: 34px;
   }
+}
+
+/* Modal forma ichidagi xatolik banneri (alohida modal ochilmaydi,
+   to'ldirilgan maydonlar saqlanib qoladi) */
+.form-error {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(225, 25, 40, 0.35);
+  border-radius: 10px;
+  background: rgba(225, 25, 40, 0.08);
+  color: #e11928;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.form-error.is-visible {
+  display: block;
+}
+
+/* ---------- FaceID bildirishnomalari (Bildirishnomalar bo'limi) ---------- */
+
+.requests-count {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(217, 130, 0, 0.12);
+  color: #d98200;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.requests-empty {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  padding: 56px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.requests-empty p {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.requests-empty span {
+  font-size: 13px;
+}
+
+.requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.request-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.request-item:hover {
+  border-color: rgba(217, 130, 0, 0.5);
+  background: var(--surface-strong);
+  transform: translateY(-1px);
+}
+
+.request-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(217, 130, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.request-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.request-info strong {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.request-info span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.request-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.request-type {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.request-type.is-in {
+  background: rgba(0, 155, 77, 0.12);
+  color: #009b4d;
+}
+
+.request-type.is-out {
+  background: rgba(225, 25, 40, 0.1);
+  color: #e11928;
+}
+
+.request-type.is-geo {
+  background: rgba(217, 130, 0, 0.14);
+  color: #d98200;
+}
+
+.request-type.is-net {
+  background: rgba(124, 58, 237, 0.12);
+  color: #7c3aed;
+}
+
+.request-time {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* So'rov modali */
+.request-modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px 16px;
+  text-align: center;
+}
+
+.request-modal-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(217, 130, 0, 0.45);
+  margin-bottom: 4px;
+}
+
+.request-modal-content h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.request-modal-position {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.request-modal-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.request-modal-question {
+  margin: 14px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* So'rov modalida tugmalar markazda turadi */
+.sticky-footer.is-centered {
+  justify-content: center;
 }

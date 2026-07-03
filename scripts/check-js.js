@@ -27,7 +27,9 @@ const files = [
   "lib/web/src/sections/monitoringSection.js",
   "lib/web/src/sections/positionsSection.js",
   "lib/web/src/sections/profileSection.js",
-  "lib/mobile/api.js",
+  "lib/web/src/sections/workplacesSection.js",
+  "lib/backend/db.js",
+  "lib/backend/api.js",
 ];
 
 for (const relativePath of files) {

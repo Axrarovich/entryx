@@ -1,6 +1,12 @@
 {
   "appName": "EntryX",
-  "host": "192.168.28.186",
+  "host": "172.20.10.2",
   "port": 3000,
-  "apiBasePath": "/api"
+  "apiBasePath": "/api",
+  "db": {
+    "host": "localhost",
+    "user": "root",
+    "password": "root",
+    "database": "entryx"
+  }
 }

@@ -1,14 +1,16 @@
-# EntryX Mobile
+# mobile
 
-Mobile ilova xodimlar uchun:
+A new Flutter project.
 
-- login orqali kiradi;
-- `Keldi` bosilganda lokatsiyani yuboradi;
-- `Ketdi` bosilmaguncha xodim xaritada ko'rinib turadi;
-- rasm, login yoki parol yangilansa backend orqali web panelda ham ko'rinadi.
+## Getting Started
 
-Mobile ham web bilan bir xil API manzilidan foydalanadi:
+This project is a starting point for a Flutter application.
 
-```text
-http://192.168.28.186:3000/api
-```
+A few resources to get you started if this is your first Flutter project:
+
+- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.

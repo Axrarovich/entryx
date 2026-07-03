@@ -27,14 +27,29 @@ App nomi barcha joyda `EntryX`. Theme mode appbar ichidagi tugma orqali almashad
 
 Ishga tushirish:
 
-```bash
-npm run dev
+```Backend + Web (bitta server, port 3000)
+C:\Users\user\Desktop\Projects\entryx
+
+npm install    # birinchi marta (mysql2)
+npm run dev    # web + /api ni 3000-portda uzatadi
+```
+
+MySQL sxemasi (birinchi marta): `lib/backend/schema.sql` ni bajaring.
+
+```Mobile
+C:\Users\user\Desktop\Projects\entryx\lib\mobile
+
+flutter pub get
+flutter run
+
+Mobil serverga ulanish manzili faqat `lib/mobile/lib/api_service.dart` dagi `baseUrl` da.
+Kompyuter IP o'zgarsa faqat shu qatorni yangilab, ilovani qayta `flutter run` qiling.
 ```
 
 Brauzer:
 
 ```text
-http://localhost:5173
+http://localhost:3000
 ```
 
 Boshlang'ich boshliq logini:
@@ -49,7 +64,7 @@ parol: entryx2026
 Web va mobile bir xil API manziliga ulanadi:
 
 ```text
-http://192.168.28.186:3000/api
+http://172.20.10.2/api
 ```
 
 Backend yozilganda endpointlar `lib/backend/api-contract.md` bo'yicha saqlansin. Bu web va mobile qismlar chalkashib ketmasligi uchun muhim.
@@ -67,4 +82,10 @@ Backend yozilganda endpointlar `lib/backend/api-contract.md` bo'yicha saqlansin.
 
 ```bash
 npm test
+```
+
+## MySQL
+```
+login: root
+parol: root
 ```

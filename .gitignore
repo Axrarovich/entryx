@@ -2,3 +2,6 @@
 node_modules/
 .env
 dist//README.md
+
+# Backend db parolini repoga qo'ymaymiz (config.example.json namuna sifatida qoladi)
+lib/backend/config.json
