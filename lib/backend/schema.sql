@@ -73,6 +73,7 @@ CREATE TABLE IF NOT EXISTS attendance_logs (
     time VARCHAR(5) NOT NULL,             -- "08:15"
     lat DOUBLE NULL,                      -- keldi GPS lokatsiya
     lng DOUBLE NULL,
+    source VARCHAR(10) NOT NULL DEFAULT 'mobile',  -- 'mobile' | 'admin' (boshliq maket telefondan)
     checked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE,
     INDEX (employee_id, work_date)
