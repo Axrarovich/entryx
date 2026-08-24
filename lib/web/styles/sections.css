@@ -847,108 +847,205 @@
 
 .control-row {
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .control-row:hover td {
-  background: rgba(21, 93, 252, 0.05);
+  background: var(--blue-soft);
 }
 
+.control-open-cell {
+  width: 44px;
+  text-align: right;
+}
+
+.control-open {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  transition: all 0.15s;
+}
+
+.control-row:hover .control-open {
+  color: #ffffff;
+  background: var(--blue);
+  border-color: var(--blue);
+  transform: scale(1.06);
+}
+
+/* ---- Maket telefon modal ---- */
 .modal-dialog.modal-phone {
-  width: min(420px, 100%);
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 24px);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.modal-phone .modal-head {
+  display: none;
 }
 
 .modal-phone .modal-body {
   display: flex;
   justify-content: center;
-  padding: 20px;
-  background: var(--bg, #f1f5f9);
+  padding: 0;
+  background: transparent;
 }
 
-/* Telefon korpusi — maket doim yorug' rejimda (haqiqiy qurilma nusxasi) */
-.phone-frame {
+.phone-wrap {
   position: relative;
-  width: 320px;
-  border: 10px solid #1f2937;
-  border-radius: 42px;
-  background: #1f2937;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
 
+/* Yopish tugmasi — telefon ekranining ichida, tepa-o'ng burchakda suzadi.
+   Frame tashqarisiga chiqmaydi, shuning uchun hech qachon horizontal scroll bermaydi. */
+.phone-close {
+  position: absolute;
+  top: 13px;
+  right: 22px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.4);
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.phone-close:hover {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+/* Telefon korpusi — maket doim yorug' rejimda (haqiqiy qurilma nusxasi).
+   O'lcham viewport balandligiga moslashadi: 9:19.5 nisbat, iloji boricha katta,
+   lekin ekranga to'liq sig'adi (scroll shart emas). */
+.phone-frame {
+  /* Ekran balandligi — bola .phone-screen shu o'zgaruvchini meros oladi */
+  --phone-h: min(820px, calc(100vh - 56px));
+  --phone-w: calc(var(--phone-h) * 0.5);
+  position: relative;
+  /* Kenglik viewport'ga aniq cheklangan (backdrop padding + zapas) —
+     hech qachon o'ngga/chapga scroll bermaydi */
+  width: min(var(--phone-w), calc(100vw - 48px));
+  padding: 14px;
+  border-radius: 54px;
+  background: linear-gradient(160deg, #2b3648 0%, #141b28 100%);
+  box-shadow:
+    0 30px 70px rgba(15, 23, 42, 0.45),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+}
+
+/* Dynamic-island uslubidagi pill */
 .phone-notch {
   position: absolute;
-  top: 6px;
+  top: 24px;
   left: 50%;
   transform: translateX(-50%);
-  width: 110px;
-  height: 22px;
-  border-radius: 0 0 14px 14px;
-  background: #1f2937;
-  z-index: 2;
+  width: 92px;
+  height: 26px;
+  border-radius: 999px;
+  background: #0b0f17;
+  z-index: 3;
 }
 
 .phone-screen {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 560px;
-  border-radius: 32px;
+  height: var(--phone-h);
+  border-radius: 42px;
   overflow: hidden;
-  background: #f8fafc;
-  color: #101828;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f9 100%);
+  color: #0f172a;
 }
 
 .phone-appbar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 34px 16px 12px;
+  gap: 9px;
+  padding: 40px 18px 14px;
   background: #ffffff;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
   font-size: 15px;
+  font-weight: 700;
 }
 
 .phone-logo {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   object-fit: cover;
 }
 
 .phone-avatar {
   margin-left: auto;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #333333;
+  background: linear-gradient(150deg, #2563eb, #1447c9);
   color: #ffffff;
   font-weight: 700;
   font-size: 14px;
   display: grid;
   place-items: center;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
 }
 
 .phone-greeting {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 16px 0;
-  font-size: 17px;
+  padding: 20px 18px 4px;
+}
+
+.phone-hello {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.phone-hello span {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.phone-hello strong {
+  font-size: 20px;
+  font-weight: 800;
 }
 
 .phone-date {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   font: inherit;
   font-size: 12.5px;
   font-weight: 700;
-  color: #101828;
-  padding: 7px 10px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #1d4ed8;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.09);
+  border: 1px solid rgba(37, 99, 235, 0.18);
   cursor: pointer;
+  transition: background 0.15s;
+}
+
+.phone-date:hover {
+  background: rgba(37, 99, 235, 0.15);
 }
 
 /* Haqiqiy date input ko'rinmas qatlam — kalendar chip bosilganda ochiladi */
@@ -965,8 +1062,8 @@
 
 .phone-cards {
   display: flex;
-  gap: 10px;
-  padding: 14px 16px 0;
+  gap: 12px;
+  padding: 18px 18px 0;
 }
 
 .phone-card {
@@ -974,51 +1071,162 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 16px 8px;
-  border-radius: 16px;
+  text-align: center;
+  gap: 9px;
+  padding: 18px 14px;
+  border-radius: 20px;
   background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
 }
 
-.phone-card span {
+.phone-card-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+}
+
+.phone-card.is-in .phone-card-icon {
+  color: #009b4d;
+  background: rgba(0, 155, 77, 0.12);
+}
+
+.phone-card.is-out .phone-card-icon {
+  color: #e11928;
+  background: rgba(225, 25, 40, 0.1);
+}
+
+.phone-card-label {
   font-size: 12px;
   color: #64748b;
   font-weight: 500;
 }
 
 .phone-card strong {
-  font-size: 18px;
-  letter-spacing: 1px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
 }
 
 .phone-total {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: calc(100% - 32px);
-  margin: 12px 16px 0;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: rgba(37, 99, 235, 0.05);
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  width: calc(100% - 36px);
+  margin: 14px 18px 0;
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.04));
+  border: 1px solid rgba(37, 99, 235, 0.16);
   color: inherit;
   font: inherit;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .phone-total:hover {
-  background: rgba(37, 99, 235, 0.1);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.16);
 }
 
-.phone-total span {
+.phone-total-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 14px;
   font-weight: 600;
+}
+
+.phone-total-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.14);
+}
+
+.phone-total strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: #2563eb;
+  letter-spacing: 0.5px;
+}
+
+.phone-spacer {
+  flex: 1;
+  min-height: 20px;
+}
+
+.phone-admin-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 20px 12px;
+  text-align: center;
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.phone-admin-note::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+.phone-actions {
+  padding: 0 22px 26px;
+}
+
+.phone-btn {
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: 16px;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.15s, filter 0.15s;
+}
+
+.phone-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.phone-btn:active {
+  transform: translateY(0);
+}
+
+.phone-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+}
+
+.phone-btn.is-in {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  box-shadow: 0 10px 22px rgba(22, 163, 74, 0.32);
+}
+
+.phone-btn.is-out {
+  background: linear-gradient(135deg, #f2585f, #e11928);
+  box-shadow: 0 10px 22px rgba(225, 25, 40, 0.3);
+}
+
+.phone-note {
+  text-align: center;
+  font-size: 13px;
+  color: #94a3b8;
+  padding: 14px 20px;
 }
 
 /* Kunlik tarix paneli — telefon ekrani ichida pastdan chiqadigan bottom-sheet */
@@ -1034,19 +1242,36 @@
 .phone-history-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(15, 23, 42, 0.5);
+  animation: phone-fade 0.2s ease;
+}
+
+@keyframes phone-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .phone-history-sheet {
   position: relative;
   display: flex;
   flex-direction: column;
-  max-height: 75%;
+  max-height: 76%;
   background: #ffffff;
-  border-radius: 24px 24px 32px 32px;
-  padding: 20px 18px 24px;
-  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
-  animation: phone-sheet-up 0.22s ease;
+  border-radius: 28px 28px 38px 38px;
+  padding: 14px 18px 24px;
+  box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.2);
+  animation: phone-sheet-up 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sheet tepasidagi tortish chizig'i */
+.phone-history-sheet::before {
+  content: "";
+  width: 40px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.14);
+  align-self: center;
+  margin-bottom: 12px;
 }
 
 @keyframes phone-sheet-up {
@@ -1063,16 +1288,26 @@
 
 .phone-history-head strong {
   font-size: 16px;
+  font-weight: 800;
 }
 
 .phone-history-x {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
   border: none;
-  background: transparent;
-  font-size: 18px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.05);
+  font-size: 15px;
   color: #64748b;
   cursor: pointer;
-  padding: 4px;
   line-height: 1;
+  transition: background 0.15s;
+}
+
+.phone-history-x:hover {
+  background: rgba(15, 23, 42, 0.1);
 }
 
 .phone-history-list {
@@ -1086,22 +1321,22 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px;
-  border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f6f8fc;
+  border: 1px solid rgba(15, 23, 42, 0.05);
 }
 
 .phone-history-icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
 }
 
 .phone-history-icon.is-in {
-  background: rgba(0, 155, 77, 0.1);
+  background: rgba(0, 155, 77, 0.12);
 }
 
 .phone-history-icon.is-out {
@@ -1110,72 +1345,22 @@
 
 .phone-history-label {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .phone-history-time {
   margin-left: auto;
   font-size: 15px;
+  font-weight: 700;
   letter-spacing: 0.5px;
-  color: #475569;
+  color: #334155;
 }
 
 .phone-history-empty {
   text-align: center;
   color: #94a3b8;
-  padding: 26px 0;
+  padding: 30px 0;
   font-size: 14px;
-}
-
-.phone-total strong {
-  font-size: 17px;
-  color: #2563eb;
-}
-
-.phone-spacer {
-  flex: 1;
-}
-
-.phone-admin-note {
-  padding: 0 20px 10px;
-  text-align: center;
-  font-size: 11.5px;
-  color: #94a3b8;
-}
-
-.phone-actions {
-  padding: 0 24px 28px;
-}
-
-.phone-btn {
-  width: 100%;
-  height: 50px;
-  border: none;
-  border-radius: 12px;
-  color: #ffffff;
-  font-size: 17px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.phone-btn:disabled {
-  opacity: 0.7;
-  cursor: default;
-}
-
-.phone-btn.is-in {
-  background: #22a04c;
-}
-
-.phone-btn.is-out {
-  background: #ef5350;
-}
-
-.phone-note {
-  text-align: center;
-  font-size: 13px;
-  color: #94a3b8;
-  padding: 12px 0;
 }
 
 .request-time {
